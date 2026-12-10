@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideauWatch · Skateway conditions</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">RideauWatch<span>.</span> <small>SKATEWAY MONITOR</small></span>
+    <div class="overall">
+      <span class="overall-label">Overall system status</span>
+      <span id="overall-status" class="pill neutral">LOADING</span>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">NATIONAL CAPITAL COMMISSION · REAL-TIME ICE MONITORING</p>
+        <h1>Rideau Canal Skateway conditions</h1>
+        <p class="subtitle">Sensor readings from three locations, aggregated by Azure Stream Analytics every 5 minutes.</p>
+      </div>
+      <div class="refresh-note">
+        <span class="live-dot"></span> Refreshes every 30 seconds
+        <span id="last-updated">Waiting for first refresh</span>
+      </div>
+    </div>
+
+    <p class="stale-message" id="stale-message" role="alert" hidden>
+      Unable to refresh. Displayed conditions may be out of date; retrying automatically.
+    </p>
+
+    <section id="cards" class="cards" aria-label="Latest conditions by location" aria-live="polite"></section>
+
+    <div class="charts">
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LAST HOUR</p>
+            <h2>Average ice thickness</h2>
+          </div>
+          <span class="pill neutral">CM</span>
+        </div>
+        <canvas id="ice-chart" aria-label="Line chart of average ice thickness per location over the last hour" role="img"></canvas>
+      </section>
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LAST HOUR</p>
+            <h2>Average surface temperature</h2>
+          </div>
+          <span class="pill neutral">°C</span>
+        </div>
+        <canvas id="temp-chart" aria-label="Line chart of average surface temperature per location over the last hour" role="img"></canvas>
+      </section>
+    </div>
+
+    <footer>
+      RideauWatch · CST8916 Final Project
+      <span>Sensors → IoT Hub → Stream Analytics → Cosmos DB → Dashboard</span>
+    </footer>
+  </main>
+</body>
+</html>
